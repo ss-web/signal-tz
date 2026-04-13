@@ -1,0 +1,39 @@
+{
+  "goal": "Build Signal Lab (Next.js + NestJS + Prisma + PG) with observability stack (Prometheus/Grafana/Loki/Sentry) and Cursor AI layer.",
+  "constraints": [
+    "Do not replace required stack items without strong justification",
+    "Frontend uses FSD under apps/web/src",
+    "Docker Compose starts everything with one command"
+  ],
+  "progress": {
+    "lastUpdated": "2026-04-13",
+    "notes": [
+      "Frontend scaffolded with FSD slices and shadcn/ui primitives",
+      "Backend scaffolded with scenarios API + Prisma schema/migration + Swagger",
+      "Observability infra added (Prometheus scrape, Grafana dashboard, Loki+Promtail, Sentry SDK optional via env)"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "ui",
+      "status": "done",
+      "model": "fast",
+      "title": "Frontend UI with RHF + TanStack Query"
+    },
+    { "id": "api", "status": "done", "model": "fast", "title": "Nest API with Prisma + scenarios" },
+    { "id": "obs", "status": "done", "model": "fast", "title": "Metrics/logs/dashboard wiring" },
+    {
+      "id": "ai-layer",
+      "status": "in_progress",
+      "model": "fast",
+      "title": "Rules/skills/commands/hooks/marketplace list"
+    },
+    { "id": "docs", "status": "pending", "model": "fast", "title": "README + submission checklist" }
+  ],
+  "decisions": [
+    {
+      "what": "Use file-based logging for Loki ingestion",
+      "why": "Promtail can reliably tail a shared volume in Docker without needing Docker socket access"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "node .cursor/hooks/shell-safety.js",
+        "timeout": 10,
+        "failClosed": false
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "type": "prompt",
+        "timeout": 10,
+        "prompt": "Check this prompt for stack violations (Next/Nest/Prisma/PG/Prometheus/Grafana/Loki/Sentry + shadcn/TW/RHF/TanStack Query) and for secret leakage. If it asks to replace the stack or reveals secrets, respond with permission=ask and a short warning. Hook input: $ARGUMENTS"
+      }
+    ]
+  }
+}

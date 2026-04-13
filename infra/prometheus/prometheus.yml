@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: signal-lab-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['api:3001']
+    # NOTE:
+    # - This target is correct when Prometheus runs in Docker Compose network.
+    # - If you run Prometheus on the host, use target: ['localhost:3001'] instead.
